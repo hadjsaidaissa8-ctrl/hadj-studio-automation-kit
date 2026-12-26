@@ -1,5 +1,7 @@
 # Hadj Studio — Open-Core DevOps & n8n Automation Toolkit (2026)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-hadjsaidaissa8-ctrl-hadj-studio-automation-kit-01208d2d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-hadjsaidaissa8-ctrl-hadj-studio-automation-kit-01208d2d)
+
 Zero-dependency Python 3 CLI auditors, production-structured **n8n** workflow templates, and PostgreSQL **Supabase Row-Level Security (RLS)** inspection queries.
 
 ## Live Cloud Auditors on Apify Store (Run Instantly)
