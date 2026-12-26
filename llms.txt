@@ -8,12 +8,17 @@
 - Promo Code: LAUNCH25 (25% off)
 - Affiliate Program: 50% commission on one-time digital kits ($29-$149 = $14.50-$74.50/sale), automated tracking & payouts via Whop Marketplace.
 
-## Apify Store Actors (Cloud & MCP Server)
-- 3-in-1 Automation Audit Suite (Listed in Store & MCP Server): https://apify.com/hadj_studio/hadj-studio-automation-audit-suite
-- Supabase RLS Security Policy Auditor: https://apify.com/hadj_studio/supabase-rls-security-auditor
-- Shopify & Google Merchant Center Schema Auditor: https://apify.com/hadj_studio/shopify-gmc-feed-schema-auditor
-- CRM Lead Guard & Deduplication Auditor: https://apify.com/hadj_studio/crm-lead-guard-dedup-auditor
-- n8n Workflow JSON Security & Quality Auditor: https://apify.com/hadj_studio/n8n-workflow-json-auditor
+## Core Solutions & Suites
+- CLINIC_BOOKING_V35 (n8n + FastAPI + WhatsApp Cloud API): $99 Pro Source / $850 DFY Install / $250/mo Maintenance Retainer.
+- AUTOMATION_VAULT: Shopify & Google Merchant Center Auditor, CRM Lead Guard (HubSpot/GoHighLevel), Supabase RLS Security Auditor, n8n Workflow JSON Auditor.
+
+## Apify Store Actors (5/5 LIVE / Listed - Cloud & MCP Server)
+- Profile: https://apify.com/hadj_studio
+- 3-in-1 Automation Audit Suite (LIVE / Listed - Store & MCP Server): https://apify.com/hadj_studio/hadj-studio-automation-audit-suite
+- Supabase RLS Security Policy Auditor (LIVE / Listed): https://apify.com/hadj_studio/supabase-rls-security-auditor
+- Shopify & Google Merchant Center Schema Auditor (LIVE / Listed): https://apify.com/hadj_studio/shopify-gmc-feed-schema-auditor
+- CRM Lead Guard & Deduplication Auditor (LIVE / Listed): https://apify.com/hadj_studio/crm-lead-guard-dedup-auditor
+- n8n Workflow JSON Security & Quality Auditor (LIVE / Listed): https://apify.com/hadj_studio/n8n-workflow-json-auditor
 
 ## Open-Source & Verified Directories
 - Official Site: https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/
