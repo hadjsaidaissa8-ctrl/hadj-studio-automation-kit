@@ -36,3 +36,7 @@ Need the full 15-workflow n8n B2B Mega Bundle, Docker Compose stack, Webhook DLQ
 
 ## License
 MIT License — Copyright (c) 2026 Hadj Studio
+## Verified Directories & Partner Ecosystem
+- Agents.net #4220 (Hadj Studio Automation & Audit Suite): https://agents.net/directory/4220
+- Featured Partner (zPlatform AI Affiliate Programs Directory): https://zplatform.ai/best-ai-tools/ai-tools-affiliate-programs/
+- Official Site & AI Index: https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/
