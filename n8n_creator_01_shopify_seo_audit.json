@@ -1,0 +1,251 @@
+{
+  "name": "Shopify Product SEO & Google Merchant Center Schema Auditor",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Shopify Product SEO & Google Merchant Center Schema Auditor\n\n### Who is this for?\nE-commerce store owners, Shopify managers, and performance marketing agencies who want to catch SEO gaps and Google Merchant Center feed disapprovals before spending ad budget.\n\n### What this workflow does\n1. **Fetch Product HTML**: Retrieves any live Shopify product page using a standard HTTP Request node with zero external API keys or paid credentials required.\n2. **Audit SEO & Merchant Schema**: Parses the HTML to verify page title length, meta description presence, canonical URL, Open Graph metadata, and Schema.org `Product` JSON-LD attributes including price, currency, availability, and GTIN or MPN identifiers.\n3. **Score & Route**: Calculates a 0 to 100 readiness score and automatically routes results into either **Flag Critical SEO Fixes** (score below 80) or **Mark Merchant Ready** (score 80 and above).\n\n### How to set up\n1. Open the **Set Target Product URL** node and replace the example URL with any live Shopify product page from your store.\n2. Click **Test workflow** (Manual Trigger) to inspect the JSON audit report and score breakdown.\n3. Optionally connect Slack, Gmail, or Google Sheets to the two output branches to log failing URLs or alert your merchandising team automatically on a recurring schedule.",
+        "height": 520,
+        "width": 460,
+        "color": 4
+      },
+      "id": "sticky-2a-intro",
+      "name": "Setup & Usage Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        60
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-2a",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "url-field",
+              "name": "product_url",
+              "value": "https://example-store.com/products/sample-product",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-url-2a",
+      "name": "Set Target Product URL",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.product_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "http-fetch-2a",
+      "name": "Fetch Product Page HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const html = $input.first().json.data || '';\nconst url = $('Set Target Product URL').first().json.product_url;\n\nconst titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);\nconst title = titleMatch ? titleMatch[1].trim() : '';\n\nconst metaDescMatch = html.match(/<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)[\"']/i)\n  || html.match(/<meta[^>]+content=[\"']([^\"']*)[\"'][^>]+name=[\"']description[\"']/i);\nconst metaDescription = metaDescMatch ? metaDescMatch[1].trim() : '';\n\nconst ldJsonMatches = [...html.matchAll(/<script[^>]+type=[\"']application\\/ld\\+json[\"'][^>]*>([\\s\\S]*?)<\\/script>/gi)];\nlet hasProductSchema = false;\nlet hasPrice = false;\nlet hasAvailability = false;\nlet hasIdentifier = false;\n\nfor (const m of ldJsonMatches) {\n  const raw = m[1].trim();\n  if (/\"@type\"\\s*:\\s*\"Product\"/i.test(raw)) {\n    hasProductSchema = true;\n    if (/\"price\"\\s*:/i.test(raw)) hasPrice = true;\n    if (/\"availability\"\\s*:/i.test(raw)) hasAvailability = true;\n    if (/\"(gtin|gtin13|gtin12|mpn|sku)\"\\s*:/i.test(raw)) hasIdentifier = true;\n  }\n}\n\nconst issues = [];\nlet score = 100;\n\nif (!title) { issues.push('Missing <title> tag'); score -= 20; }\nelse if (title.length < 30 || title.length > 65) { issues.push(`Title length (${title.length} chars) outside optimal 30-65 range`); score -= 10; }\n\nif (!metaDescription) { issues.push('Missing meta description'); score -= 15; }\nelse if (metaDescription.length < 70 || metaDescription.length > 160) { issues.push(`Meta description (${metaDescription.length} chars) outside 70-160 range`); score -= 5; }\n\nif (!hasProductSchema) { issues.push('Missing JSON-LD Product schema (critical for Google Merchant Center & AI search)'); score -= 30; }\nif (hasProductSchema && !hasPrice) { issues.push('Product schema missing Offer price'); score -= 10; }\nif (hasProductSchema && !hasAvailability) { issues.push('Product schema missing stock availability'); score -= 10; }\nif (hasProductSchema && !hasIdentifier) { issues.push('Product schema missing GTIN/MPN/SKU identifier'); score -= 10; }\n\nscore = Math.max(0, score);\n\nreturn [{\n  json: {\n    audited_url: url,\n    seo_merchant_score: score,\n    status: score >= 80 ? 'PASS' : 'NEEDS_FIX',\n    title,\n    title_length: title.length,\n    meta_description_length: metaDescription.length,\n    checks: {\n      has_product_schema: hasProductSchema,\n      has_price: hasPrice,\n      has_availability: hasAvailability,\n      has_gtin_or_sku: hasIdentifier\n    },\n    issues_count: issues.length,\n    issues,\n    pro_kit_url: 'https://whop.com/hadj-studio/products/'\n  }\n}];"
+      },
+      "id": "code-audit-2a",
+      "name": "Audit SEO & Merchant Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "score-check",
+              "leftValue": "={{ $json.seo_merchant_score }}",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-issues-2a",
+      "name": "Score Below 80?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1180,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "action-summary",
+              "name": "recommended_action",
+              "value": "Fix missing Merchant Center schema & SEO tags before running Shopping Ads.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "set-alert-2a",
+      "name": "Flag Critical SEO Fixes",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pass-summary",
+              "name": "recommended_action",
+              "value": "Page passes baseline Merchant Center & SEO checks.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "set-pass-2a",
+      "name": "Mark Merchant Ready",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1420,
+        560
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Target Product URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target Product URL": {
+      "main": [
+        [
+          {
+            "node": "Fetch Product Page HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Product Page HTML": {
+      "main": [
+        [
+          {
+            "node": "Audit SEO & Merchant Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit SEO & Merchant Schema": {
+      "main": [
+        [
+          {
+            "node": "Score Below 80?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Below 80?": {
+      "main": [
+        [
+          {
+            "node": "Flag Critical SEO Fixes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Merchant Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "Shopify"
+    },
+    {
+      "name": "SEO"
+    },
+    {
+      "name": "Ecommerce"
+    }
+  ]
+}

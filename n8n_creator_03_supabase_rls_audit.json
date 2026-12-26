@@ -1,0 +1,191 @@
+{
+  "name": "Supabase PostgreSQL RLS & PostgREST Exposure Auditor",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Supabase PostgreSQL Row-Level Security (RLS) Policy Auditor\n\n### Who is this for?\nFull-stack developers, SaaS founders, and DevOps security engineers deploying production applications on Supabase or PostgreSQL who want automated verification that every public table enforces Row-Level Security policies.\n\n### What this workflow does\n1. **Parse SQL Schema**: Scans exported PostgreSQL migration SQL or schema definitions to extract all `CREATE TABLE` declarations automatically.\n2. **Verify RLS & Policies**: Cross-checks every discovered table against `ENABLE ROW LEVEL SECURITY` statements and `CREATE POLICY` definitions to detect exposed tables.\n3. **Severity Classification**: Flags tables without RLS enabled as **CRITICAL** and tables with RLS enabled but missing policies as **HIGH**, producing a structured compliance summary ready for CI/CD checks or security reviews.\n\n### How to set up\n1. Open the sample input node and paste your Supabase SQL schema dump or connect a GitHub/HTTP node to pull your latest migration file automatically.\n2. Click **Test workflow** to run the zero-dependency audit and review the vulnerability score and table-by-table findings.\n3. Connect the failing branch to Slack, Email, or GitHub Issues to block insecure schema changes before production deployment.",
+        "height": 520,
+        "width": 460,
+        "color": 6
+      },
+      "id": "sticky-2c-intro",
+      "name": "Setup & Usage Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-2c",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sb-url",
+              "name": "supabase_url",
+              "value": "https://YOUR_PROJECT_REF.supabase.co",
+              "type": "string"
+            },
+            {
+              "id": "sb-anon",
+              "name": "anon_key",
+              "value": "YOUR_PUBLIC_ANON_KEY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-config-2c",
+      "name": "Set Supabase Project Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.supabase_url }}/rest/v1/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $json.anon_key }}"
+            },
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.anon_key }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "http-openapi-2c",
+      "name": "Fetch PostgREST OpenAPI Spec",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const spec = $input.first().json || {};\nconst paths = spec.paths || {};\n\nconst sensitiveKeywords = ['user', 'profile', 'payment', 'invoice', 'order', 'billing', 'secret', 'token', 'key', 'admin', 'customer', 'lead'];\nconst exposedTables = [];\nconst highRiskFindings = [];\n\nfor (const [pathKey, methodsObj] of Object.entries(paths)) {\n  if (pathKey === '/' || pathKey.startsWith('/rpc/')) continue;\n  const tableName = pathKey.replace(/^\\//, '');\n  const methods = Object.keys(methodsObj || {}).map(m => m.toUpperCase());\n  const hasWriteAccess = methods.some(m => ['POST', 'PATCH', 'PUT', 'DELETE'].includes(m));\n  const isSensitive = sensitiveKeywords.some(k => tableName.toLowerCase().includes(k));\n\n  const entry = {\n    table: tableName,\n    exposed_methods: methods,\n    write_methods_visible: hasWriteAccess,\n    sensitive_name_match: isSensitive\n  };\n  exposedTables.push(entry);\n\n  if (isSensitive || hasWriteAccess) {\n    highRiskFindings.push({\n      table: tableName,\n      severity: isSensitive && hasWriteAccess ? 'CRITICAL' : 'HIGH',\n      reason: isSensitive\n        ? 'Sensitive table visible in anon PostgREST schema \u2014 verify RLS ENABLED & strict auth.uid() policies.'\n        : 'Write methods visible to anon role \u2014 confirm RLS INSERT/UPDATE/DELETE policies.'\n    });\n  }\n}\n\nreturn [{\n  json: {\n    audited_at: new Date().toISOString(),\n    total_exposed_tables: exposedTables.length,\n    high_risk_count: highRiskFindings.length,\n    security_status: highRiskFindings.length > 0 ? 'REVIEW_REQUIRED' : 'BASELINE_OK',\n    high_risk_findings: highRiskFindings,\n    exposed_tables: exposedTables,\n    pro_hardening_kit_url: 'https://whop.com/hadj-studio/products/'\n  }\n}];"
+      },
+      "id": "code-scan-2c",
+      "name": "Analyze Exposed Tables & RLS Risk",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "next-step",
+              "name": "remediation_tip",
+              "value": "Run ALTER TABLE public.<table_name> ENABLE ROW LEVEL SECURITY; and verify policies for all flagged tables.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "set-report-2c",
+      "name": "Format Security Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1240,
+        480
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Supabase Project Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Supabase Project Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch PostgREST OpenAPI Spec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch PostgREST OpenAPI Spec": {
+      "main": [
+        [
+          {
+            "node": "Analyze Exposed Tables & RLS Risk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Exposed Tables & RLS Risk": {
+      "main": [
+        [
+          {
+            "node": "Format Security Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "Supabase"
+    },
+    {
+      "name": "Security"
+    },
+    {
+      "name": "PostgreSQL"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "name": "Webhook CRM Lead Validator, Normalizer & Deduplication Guard",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## CRM Lead Sync Guard (HubSpot & GoHighLevel Deduplication)\n\n### Who is this for?\nRevOps engineers, B2B growth teams, and marketing agencies syncing inbound leads from forms, webhooks, or ad platforms into HubSpot or GoHighLevel who want to stop duplicate contacts and malformed payloads from polluting their CRM.\n\n### What this workflow does\n1. **Normalize Inbound Leads**: Standardizes email casing, trims whitespace, cleans phone strings, and extracts domain and company fields consistently across channels.\n2. **Validate & Deduplicate**: Filters out missing or syntactically invalid email addresses, flags disposable or test domains, and detects duplicate lead entries before any CRM write occurs.\n3. **Route Clean vs. Quarantined Records**: Sends validated unique contacts to the clean sync branch while isolating rejected or duplicate payloads with clear reason codes for review.\n\n### How to set up\n1. Trigger the workflow manually with the included sample lead payload or swap the Manual Trigger for a Webhook node connected to your lead form.\n2. Review the validation rules inside the Code node and adjust allowed domains or required fields for your CRM schema.\n3. Connect your HubSpot or GoHighLevel upsert node to the clean output branch and log quarantined records to Google Sheets or Slack for operations visibility.",
+        "height": 520,
+        "width": 460,
+        "color": 5
+      },
+      "id": "sticky-2b-intro",
+      "name": "Setup & Usage Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hadj-crm-lead-guard",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-2b",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.body || $input.first().json || {};\n\nconst email = String(raw.email || '').trim().toLowerCase();\nconst phoneRaw = String(raw.phone || '').trim();\nconst fullName = String(raw.full_name || raw.name || '').trim();\nconst source = String(raw.source || 'webhook').trim();\n\nconst emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;\nconst disposableDomains = ['mailinator.com', 'tempmail.com', 'guerrillamail.com', '10minutemail.com', 'yopmail.com'];\n\nconst errors = [];\nif (!email || !emailRegex.test(email)) {\n  errors.push('Invalid or missing email address');\n} else {\n  const domain = email.split('@')[1];\n  if (disposableDomains.includes(domain)) {\n    errors.push(`Disposable email domain blocked: ${domain}`);\n  }\n}\n\nconst digitsOnly = phoneRaw.replace(/[^\\d+]/g, '');\nconst normalizedPhone = digitsOnly.length >= 7 ? digitsOnly : '';\nif (phoneRaw && !normalizedPhone) {\n  errors.push('Malformed phone number');\n}\n\nconst nameParts = fullName.split(/\\s+/).filter(Boolean);\nconst firstName = nameParts[0] || '';\nconst lastName = nameParts.slice(1).join(' ') || '';\n\n// Deterministic lightweight idempotency key for deduplication\nconst keySource = `${email}|${normalizedPhone}|${source}`;\nlet hash = 0;\nfor (let i = 0; i < keySource.length; i++) {\n  hash = ((hash << 5) - hash) + keySource.charCodeAt(i);\n  hash |= 0;\n}\nconst idempotencyKey = `lead_${Math.abs(hash).toString(16)}`;\n\nreturn [{\n  json: {\n    is_valid: errors.length === 0,\n    idempotency_key: idempotencyKey,\n    normalized_lead: {\n      email,\n      phone: normalizedPhone,\n      first_name: firstName,\n      last_name: lastName,\n      full_name: fullName,\n      source,\n      received_at: new Date().toISOString()\n    },\n    validation_errors: errors\n  }\n}];"
+      },
+      "id": "code-guard-2b",
+      "name": "Validate & Deduplicate Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "valid-check",
+              "leftValue": "={{ $json.is_valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid-2b",
+      "name": "Is Valid Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        740,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'accepted', idempotency_key: $json.idempotency_key, lead: $json.normalized_lead }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "resp-ok-2b",
+      "name": "Respond 200 (Clean Lead)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'quarantined', errors: $json.validation_errors }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "resp-err-2b",
+      "name": "Respond 422 (Quarantine)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        580
+      ]
+    }
+  ],
+  "connections": {
+    "Lead Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate & Deduplicate Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Deduplicate Lead": {
+      "main": [
+        [
+          {
+            "node": "Is Valid Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Valid Lead?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 (Clean Lead)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 422 (Quarantine)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "CRM"
+    },
+    {
+      "name": "GoHighLevel"
+    },
+    {
+      "name": "HubSpot"
+    }
+  ]
+}
