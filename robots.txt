@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/sitemap.xml
