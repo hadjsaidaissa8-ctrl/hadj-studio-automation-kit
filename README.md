@@ -41,3 +41,4 @@ MIT License — Copyright (c) 2026 Hadj Studio
 - Featured Partner (zPlatform AI Affiliate Programs Directory): https://zplatform.ai/best-ai-tools/ai-tools-affiliate-programs/
 - Official Site & AI Index: https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/
 - Listed in [AI Tools for Marketers](https://aitoolsmarketer.com/)
+- DevHunt (Live Developer Tool Page): https://devhunt.org/tool/hadj-studio-automation-audit-suite
