@@ -23,3 +23,4 @@
 - Agents.net #3890: https://agents.net/directory/3890
 - AI Agents Info: https://www.aiagentsinfo.com/directory/hadj-studio-automation-suite
 - Partner Directory: https://zplatform.ai/best-ai-tools/ai-tools-affiliate-programs/
+- DevHunt (Live Developer Tool Page): https://devhunt.org/tool/hadj-studio-automation-audit-suite
