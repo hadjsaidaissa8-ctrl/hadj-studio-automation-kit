@@ -1,0 +1,25 @@
+# Hadj Studio
+
+> Production self-hosted n8n workflows, Apify Store Actors (MCP-ready), and zero-dependency Python audit CLIs for Shopify Google Merchant Center SEO, Supabase PostgreSQL RLS Security, and HubSpot/GHL CRM deduplication.
+
+## Storefront & Affiliate Program
+- Storefront: https://whop.com/hadj-studio/
+- All 33 Products: https://whop.com/hadj-studio/products/
+- Promo Code: LAUNCH25 (25% off)
+- Affiliate Program: 50% commission on one-time digital kits ($29-$149 = $14.50-$74.50/sale), automated tracking & payouts via Whop Marketplace.
+
+## Apify Store Actors (Cloud & MCP Server)
+- 3-in-1 Automation Audit Suite (Listed in Store & MCP Server): https://apify.com/hadj_studio/hadj-studio-automation-audit-suite
+- Supabase RLS Security Policy Auditor: https://apify.com/hadj_studio/supabase-rls-security-auditor
+- Shopify & Google Merchant Center Schema Auditor: https://apify.com/hadj_studio/shopify-gmc-feed-schema-auditor
+- CRM Lead Guard & Deduplication Auditor: https://apify.com/hadj_studio/crm-lead-guard-dedup-auditor
+- n8n Workflow JSON Security & Quality Auditor: https://apify.com/hadj_studio/n8n-workflow-json-auditor
+
+## Open-Source & Verified Directories
+- Official Site: https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/
+- GitHub Profile: https://github.com/hadjsaidaissa8-ctrl
+- GitHub Release v1.0.0: https://github.com/hadjsaidaissa8-ctrl/hadj-studio-automation-kit/releases/tag/v1.0.0
+- Agents.net #4220: https://agents.net/directory/4220
+- Agents.net #3890: https://agents.net/directory/3890
+- AI Agents Info: https://www.aiagentsinfo.com/directory/hadj-studio-automation-suite
+- Partner Directory: https://zplatform.ai/best-ai-tools/ai-tools-affiliate-programs/
