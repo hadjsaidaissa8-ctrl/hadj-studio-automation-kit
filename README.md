@@ -4,13 +4,13 @@ Zero-dependency Python 3 CLI auditors, production-structured **n8n** workflow te
 
 ## Live Cloud Auditors on Apify Store (Run Instantly)
 
-| Tool | Description |
-| --- | --- |
-| [Hadj Studio 3-in-1 Automation Audit Suite](https://apify.com/hadj_studio/hadj-studio-automation-audit-suite) | Shopify GMC SEO, CRM Guard & Supabase RLS |
-| [Supabase RLS Security Policy Auditor](https://apify.com/hadj_studio/supabase-rls-security-auditor) | PostgreSQL/Supabase RLS DDL & policy checks |
-| [Shopify & Google Merchant Center Schema Auditor](https://apify.com/hadj_studio/shopify-gmc-feed-schema-auditor) | Product Offer, GTIN, currency & Shopping SEO audit |
-| [CRM Lead Guard & Deduplication Auditor](https://apify.com/hadj_studio/crm-lead-guard-dedup-auditor) | B2B lead validation, disposable email blocking & dedup |
-| [n8n Workflow JSON Security & Quality Auditor](https://apify.com/hadj_studio/n8n-workflow-json-auditor) | Hardcoded secret detection, webhook auth & HTTP timeout audit |
+| Tool | Status | Description |
+| --- | --- | --- |
+| [Hadj Studio 3-in-1 Automation Audit Suite](https://apify.com/hadj_studio/hadj-studio-automation-audit-suite) | **`LIVE / Listed — MCP Server`** | Shopify GMC SEO, CRM Guard & Supabase RLS |
+| [Supabase RLS Security Policy Auditor](https://apify.com/hadj_studio/supabase-rls-security-auditor) | **`LIVE / Listed`** | PostgreSQL/Supabase RLS DDL & policy checks |
+| [Shopify & Google Merchant Center Schema Auditor](https://apify.com/hadj_studio/shopify-gmc-feed-schema-auditor) | **`LIVE / Listed`** | Product Offer, GTIN, currency & Shopping SEO audit |
+| [CRM Lead Guard & Deduplication Auditor](https://apify.com/hadj_studio/crm-lead-guard-dedup-auditor) | **`LIVE / Listed`** | B2B lead validation, disposable email blocking & dedup |
+| [n8n Workflow JSON Security & Quality Auditor](https://apify.com/hadj_studio/n8n-workflow-json-auditor) | **`LIVE / Listed`** | Hardcoded secret detection, webhook auth & HTTP timeout audit |
 
 ## Included Tools & Workflows
 1. **Shopify & Google Merchant Center SEO Auditor**
