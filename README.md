@@ -1,4 +1,5 @@
 # Hadj Studio Automation Kit
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit)
 
 Audit-grade automation workflows and licensing for regulated, revenue-critical operations.
 
@@ -12,6 +13,10 @@ Maintained by **Hadj Studio**. Every published asset is full-price commercial li
 | Repository | https://github.com/hadjsaidaissa8-ctrl/hadj-studio-automation-kit |
 | Storefront | https://whop.com/hadj-studio/products/ |
 | License | MIT — Copyright 2026 Hadj Studio |
+| mcpservers.org (Approved & Live) | https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit |
+| GoStudio Deals (Approved & Live) | https://deals.gostudio.ai/deals/hadj-studio-ai-n8n-fastapi-automation-kits |
+| Apify Store & MCP Server (Live) | https://apify.com/hadj_studio/n8n-workflow-json-auditor |
+| TechTools Launchpad (Live) | https://techtools.cz/tools/launchpad/?tool=30651 |
 
 ## Repository Contents
 
