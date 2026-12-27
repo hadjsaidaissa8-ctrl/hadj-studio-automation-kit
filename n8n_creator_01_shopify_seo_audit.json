@@ -1,31 +1,82 @@
 {
-  "name": "Shopify Product SEO & Google Merchant Center Schema Auditor",
+  "name": "Enterprise Shopify Product SEO, JSON-LD Schema & GMC Compliance Auditor",
   "nodes": [
     {
       "parameters": {
-        "content": "## Shopify Product SEO & Google Merchant Center Schema Auditor\n\n### Who is this for?\nE-commerce store owners, Shopify managers, and performance marketing agencies who want to catch SEO gaps and Google Merchant Center feed disapprovals before spending ad budget.\n\n### What this workflow does\n1. **Fetch Product HTML**: Retrieves any live Shopify product page using a standard HTTP Request node with zero external API keys or paid credentials required.\n2. **Audit SEO & Merchant Schema**: Parses the HTML to verify page title length, meta description presence, canonical URL, Open Graph metadata, and Schema.org `Product` JSON-LD attributes including price, currency, availability, and GTIN or MPN identifiers.\n3. **Score & Route**: Calculates a 0 to 100 readiness score and automatically routes results into either **Flag Critical SEO Fixes** (score below 80) or **Mark Merchant Ready** (score 80 and above).\n\n### How to set up\n1. Open the **Set Target Product URL** node and replace the example URL with any live Shopify product page from your store.\n2. Click **Test workflow** (Manual Trigger) to inspect the JSON audit report and score breakdown.\n3. Optionally connect Slack, Gmail, or Google Sheets to the two output branches to log failing URLs or alert your merchandising team automatically on a recurring schedule.",
-        "height": 520,
-        "width": 460,
+        "content": "## 1. Setup & Configuration\n1. Open **Audit Config** and set `shopify_domain` (e.g. `https://your-store.myshopify.com`), `max_products` (default `25`), and `alert_threshold` (default `75`).\n2. Connect your **Google Sheets** OAuth2 credential in **Append Audit Log** and select your target spreadsheet + tab.\n3. Connect your **Slack** credential in **Send P0 Compliance Alert** and **Send Executive Digest**.\n4. Test with **Manual Trigger** first, then activate **Daily Schedule Trigger (07:00 UTC)**.",
+        "height": 260,
+        "width": 420,
         "color": 4
       },
-      "id": "sticky-2a-intro",
-      "name": "Setup & Usage Guide",
+      "id": "note-setup",
+      "name": "Sticky Note - Setup",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        200,
-        60
+        -260,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. 12-Point SEO, JSON-LD & GMC Engine\nEach product is fetched from `/products.json` and cross-checked against its live HTML storefront page:\n- Title length (30–60 chars) & Meta description (120–160 chars)\n- Single H1 check, Canonical URL, and `noindex` guard\n- Valid `Product` JSON-LD with `Offer.price`, `priceCurrency`, `availability`, and `SKU/GTIN/MPN`\n- Image presence & alt-text coverage + thin-description guard (<50 words)\n- Outputs `seo_score` (0–100), `severity` (`P0_CRITICAL` / `P1_WARNING` / `P2_PASS`), and `actionable_fixes`.",
+        "height": 260,
+        "width": 460,
+        "color": 6
+      },
+      "id": "note-engine",
+      "name": "Sticky Note - Scoring Logic",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Severity Routing & Error Handling\n- **Google Sheets** logs every audited product for historical trend tracking.\n- **Route Critical P0 Issues** branches products with `P0_CRITICAL` or score below `alert_threshold` to instant **Slack** alerts.\n- **Build Executive Digest** aggregates store-wide KPIs into a single daily summary.\n- **Error Trigger** captures workflow-level failures and notifies ops in Slack.",
+        "height": 260,
+        "width": 440,
+        "color": 5
+      },
+      "id": "note-routing",
+      "name": "Sticky Note - Routing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "trigger-schedule",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        80
       ]
     },
     {
       "parameters": {},
-      "id": "trigger-2a",
+      "id": "trigger-manual",
       "name": "Manual Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        240,
-        460
+        -240,
+        260
       ]
     },
     {
@@ -33,27 +84,88 @@
         "assignments": {
           "assignments": [
             {
-              "id": "url-field",
-              "name": "product_url",
-              "value": "https://example-store.com/products/sample-product",
+              "id": "cfg-domain",
+              "name": "shopify_domain",
+              "value": "https://example-store.myshopify.com",
               "type": "string"
+            },
+            {
+              "id": "cfg-limit",
+              "name": "max_products",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "cfg-threshold",
+              "name": "alert_threshold",
+              "value": 75,
+              "type": "number"
             }
           ]
         },
         "options": {}
       },
-      "id": "set-url-2a",
-      "name": "Set Target Product URL",
+      "id": "set-config",
+      "name": "Audit Config",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        460,
-        460
+        20,
+        160
       ]
     },
     {
       "parameters": {
-        "url": "={{ $json.product_url }}",
+        "url": "={{ $json.shopify_domain.replace(/\\/$/, '') }}/products.json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "limit",
+              "value": "={{ $json.max_products }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "http-products",
+      "name": "Fetch Shopify Products JSON",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "products",
+        "options": {
+          "destinationFieldName": "product"
+        }
+      },
+      "id": "split-products",
+      "name": "Split Products",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        500,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Audit Config').first().json.shopify_domain.replace(/\\/$/, '') }}/products/{{ $json.product.handle }}",
         "options": {
           "response": {
             "response": {
@@ -63,26 +175,45 @@
           "timeout": 15000
         }
       },
-      "id": "http-fetch-2a",
-      "name": "Fetch Product Page HTML",
+      "id": "http-html",
+      "name": "Fetch Live Product Page HTML",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        700,
-        460
+        740,
+        160
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1500
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "merge-product-html",
+      "name": "Merge Product Data & HTML",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        980,
+        160
       ]
     },
     {
       "parameters": {
-        "jsCode": "const html = $input.first().json.data || '';\nconst url = $('Set Target Product URL').first().json.product_url;\n\nconst titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);\nconst title = titleMatch ? titleMatch[1].trim() : '';\n\nconst metaDescMatch = html.match(/<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)[\"']/i)\n  || html.match(/<meta[^>]+content=[\"']([^\"']*)[\"'][^>]+name=[\"']description[\"']/i);\nconst metaDescription = metaDescMatch ? metaDescMatch[1].trim() : '';\n\nconst ldJsonMatches = [...html.matchAll(/<script[^>]+type=[\"']application\\/ld\\+json[\"'][^>]*>([\\s\\S]*?)<\\/script>/gi)];\nlet hasProductSchema = false;\nlet hasPrice = false;\nlet hasAvailability = false;\nlet hasIdentifier = false;\n\nfor (const m of ldJsonMatches) {\n  const raw = m[1].trim();\n  if (/\"@type\"\\s*:\\s*\"Product\"/i.test(raw)) {\n    hasProductSchema = true;\n    if (/\"price\"\\s*:/i.test(raw)) hasPrice = true;\n    if (/\"availability\"\\s*:/i.test(raw)) hasAvailability = true;\n    if (/\"(gtin|gtin13|gtin12|mpn|sku)\"\\s*:/i.test(raw)) hasIdentifier = true;\n  }\n}\n\nconst issues = [];\nlet score = 100;\n\nif (!title) { issues.push('Missing <title> tag'); score -= 20; }\nelse if (title.length < 30 || title.length > 65) { issues.push(`Title length (${title.length} chars) outside optimal 30-65 range`); score -= 10; }\n\nif (!metaDescription) { issues.push('Missing meta description'); score -= 15; }\nelse if (metaDescription.length < 70 || metaDescription.length > 160) { issues.push(`Meta description (${metaDescription.length} chars) outside 70-160 range`); score -= 5; }\n\nif (!hasProductSchema) { issues.push('Missing JSON-LD Product schema (critical for Google Merchant Center & AI search)'); score -= 30; }\nif (hasProductSchema && !hasPrice) { issues.push('Product schema missing Offer price'); score -= 10; }\nif (hasProductSchema && !hasAvailability) { issues.push('Product schema missing stock availability'); score -= 10; }\nif (hasProductSchema && !hasIdentifier) { issues.push('Product schema missing GTIN/MPN/SKU identifier'); score -= 10; }\n\nscore = Math.max(0, score);\n\nreturn [{\n  json: {\n    audited_url: url,\n    seo_merchant_score: score,\n    status: score >= 80 ? 'PASS' : 'NEEDS_FIX',\n    title,\n    title_length: title.length,\n    meta_description_length: metaDescription.length,\n    checks: {\n      has_product_schema: hasProductSchema,\n      has_price: hasPrice,\n      has_availability: hasAvailability,\n      has_gtin_or_sku: hasIdentifier\n    },\n    issues_count: issues.length,\n    issues,\n    pro_kit_url: 'https://whop.com/hadj-studio/products/'\n  }\n}];"
+        "jsCode": "// Enterprise 12-Point Shopify SEO, JSON-LD Schema & GMC Compliance Engine\nconst items = $input.all();\nconst config = $('Audit Config').first().json;\nconst threshold = Number(config.alert_threshold || 75);\nconst results = [];\n\nfor (const item of items) {\n  const html = String(item.json.data || item.json.body || '');\n  const product = item.json.product || {};\n  const title = String(product.title || '');\n  const handle = String(product.handle || '');\n  const vendor = String(product.vendor || '');\n  const productUrl = `${String(config.shopify_domain || '').replace(/\\/$/, '')}/products/${handle}`;\n  const variants = Array.isArray(product.variants) ? product.variants : [];\n  const primaryVariant = variants[0] || {};\n  const sku = String(primaryVariant.sku || '');\n  const price = Number(primaryVariant.price || 0);\n  const images = Array.isArray(product.images) ? product.images : [];\n\n  const issues = [];\n  const fixes = [];\n  let score = 100;\n\n  // 1. Meta Title Length (30-60 chars)\n  const titleMatch = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);\n  const pageTitle = titleMatch ? titleMatch[1].replace(/\\s+/g, ' ').trim() : '';\n  if (!pageTitle) {\n    score -= 12;\n    issues.push('P0: Missing <title> tag');\n    fixes.push('Add a unique 30-60 character <title> tag with primary keyword and brand.');\n  } else if (pageTitle.length < 30 || pageTitle.length > 60) {\n    score -= 6;\n    issues.push(`P1: Title length ${pageTitle.length} chars (target 30-60)`);\n    fixes.push('Rewrite SEO title to stay between 30 and 60 characters.');\n  }\n\n  // 2. Meta Description (120-160 chars)\n  const descMatch = html.match(/<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)[\"']/i)\n    || html.match(/<meta[^>]+content=[\"']([^\"']*)[\"'][^>]+name=[\"']description[\"']/i);\n  const metaDesc = descMatch ? descMatch[1].trim() : '';\n  if (!metaDesc) {\n    score -= 10;\n    issues.push('P1: Missing meta description');\n    fixes.push('Add a compelling 120-160 character meta description with product benefits.');\n  } else if (metaDesc.length < 120 || metaDesc.length > 160) {\n    score -= 5;\n    issues.push(`P2: Meta description length ${metaDesc.length} chars (target 120-160)`);\n    fixes.push('Adjust meta description to 120-160 characters to prevent SERP truncation.');\n  }\n\n  // 3. H1 Tag Presence & Uniqueness\n  const h1Matches = html.match(/<h1\\b[^>]*>[\\s\\S]*?<\\/h1>/gi) || [];\n  if (h1Matches.length === 0) {\n    score -= 10;\n    issues.push('P0: Missing H1 heading');\n    fixes.push('Ensure product template renders exactly one <h1> matching the product title.');\n  } else if (h1Matches.length > 1) {\n    score -= 5;\n    issues.push(`P1: Multiple H1 tags detected (${h1Matches.length})`);\n    fixes.push('Restrict product page template to a single <h1> element.');\n  }\n\n  // 4. Canonical Tag Check\n  const canonicalMatch = html.match(/<link[^>]+rel=[\"']canonical[\"'][^>]+href=[\"']([^\"']+)[\"']/i);\n  const canonicalUrl = canonicalMatch ? canonicalMatch[1].trim() : '';\n  if (!canonicalUrl) {\n    score -= 10;\n    issues.push('P0: Missing canonical link tag');\n    fixes.push('Add <link rel=\"canonical\" href=\"{{ canonical_url }}\"> in theme.liquid.');\n  }\n\n  // 5-8. Product JSON-LD & Offer/GMC Fields\n  const ldScripts = [...html.matchAll(/<script[^>]+type=[\"']application\\/ld\\+json[\"'][^>]*>([\\s\\S]*?)<\\/script>/gi)];\n  let productSchema = null;\n  for (const m of ldScripts) {\n    try {\n      const parsed = JSON.parse(m[1].trim());\n      const nodes = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);\n      for (const n of nodes) {\n        if (n && (n['@type'] === 'Product' || (Array.isArray(n['@type']) && n['@type'].includes('Product')))) {\n          productSchema = n;\n          break;\n        }\n      }\n    } catch (e) {}\n  }\n\n  if (!productSchema) {\n    score -= 20;\n    issues.push('P0: Missing Product JSON-LD structured data');\n    fixes.push('Inject valid Schema.org Product JSON-LD with Offer, priceCurrency, availability, and SKU.');\n  } else {\n    const offer = Array.isArray(productSchema.offers) ? productSchema.offers[0] : productSchema.offers;\n    if (!offer || !offer.price || !offer.priceCurrency) {\n      score -= 12;\n      issues.push('P0: Product JSON-LD missing Offer price or priceCurrency (GMC risk)');\n      fixes.push('Populate offers.price and offers.priceCurrency in Product JSON-LD.');\n    }\n    if (!offer || !offer.availability) {\n      score -= 8;\n      issues.push('P1: Product JSON-LD missing Offer availability');\n      fixes.push('Add Schema.org availability URL (InStock / OutOfStock) to Offer.');\n    }\n    if (!productSchema.sku && !productSchema.gtin && !productSchema.gtin13 && !productSchema.mpn) {\n      score -= 8;\n      issues.push('P1: Product JSON-LD missing SKU/GTIN/MPN identifier');\n      fixes.push('Expose SKU and barcode/GTIN in JSON-LD to satisfy Google Merchant Center.');\n    }\n  }\n\n  // 9. Image Alt Text Coverage\n  const missingAlt = images.filter(img => !img.alt || !String(img.alt).trim()).length;\n  if (images.length === 0) {\n    score -= 10;\n    issues.push('P0: Product has zero images (GMC disapproval trigger)');\n    fixes.push('Upload at least one high-resolution product image with descriptive alt text.');\n  } else if (missingAlt > 0) {\n    score -= 5;\n    issues.push(`P2: ${missingAlt}/${images.length} images missing alt text`);\n    fixes.push('Add descriptive keyword-aligned alt attributes to all product images.');\n  }\n\n  // 10. Thin Body Content Check\n  const bodyPlain = String(product.body_html || '').replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();\n  const wordCount = bodyPlain ? bodyPlain.split(' ').length : 0;\n  if (wordCount < 50) {\n    score -= 8;\n    issues.push(`P1: Thin product description (${wordCount} words, min 50 recommended)`);\n    fixes.push('Expand product description with specs, materials, dimensions, and buyer FAQs.');\n  }\n\n  // 11. Variant Price & SKU Integrity (GMC Mismatch Guard)\n  if (!price || price <= 0) {\n    score -= 15;\n    issues.push('P0: Zero or invalid variant price');\n    fixes.push('Set a valid positive variant price matching the Google Merchant Center feed.');\n  }\n  if (!sku) {\n    score -= 5;\n    issues.push('P2: Primary variant missing SKU');\n    fixes.push('Assign a unique SKU to every variant for inventory and GMC feed alignment.');\n  }\n\n  // 12. Noindex Guard\n  if (/<meta[^>]+name=[\"']robots[\"'][^>]+content=[\"'][^\"']*noindex/i.test(html)) {\n    score -= 20;\n    issues.push('P0: Live product page contains noindex directive');\n    fixes.push('Remove noindex meta tag from active catalog product pages.');\n  }\n\n  score = Math.max(0, Math.min(100, score));\n  const hasP0 = issues.some(i => i.startsWith('P0:'));\n  const severity = (hasP0 || score < threshold) ? 'P0_CRITICAL' : (score < 90 ? 'P1_WARNING' : 'P2_PASS');\n\n  results.push({\n    json: {\n      audited_at: new Date().toISOString(),\n      shopify_domain: config.shopify_domain,\n      product_id: product.id || null,\n      product_title: title,\n      handle,\n      vendor,\n      sku: sku || 'MISSING_SKU',\n      price,\n      product_url: productUrl,\n      canonical_url: canonicalUrl || 'MISSING',\n      page_title: pageTitle || 'MISSING',\n      word_count: wordCount,\n      images_total: images.length,\n      images_missing_alt: missingAlt,\n      has_product_jsonld: Boolean(productSchema),\n      seo_score: score,\n      severity,\n      issue_count: issues.length,\n      issues_summary: issues.join(' | ') || 'All 12 checks passed',\n      actionable_fixes: fixes.join(' ; ') || 'No action required'\n    }\n  });\n}\n\nreturn results;\n"
       },
-      "id": "code-audit-2a",
-      "name": "Audit SEO & Merchant Schema",
+      "id": "code-auditor",
+      "name": "SEO, JSON-LD & GMC Compliance Engine",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        940,
-        460
+        1220,
+        160
       ]
     },
     {
@@ -95,12 +226,12 @@
           },
           "conditions": [
             {
-              "id": "score-check",
-              "leftValue": "={{ $json.seo_merchant_score }}",
-              "rightValue": 80,
+              "id": "cond-p0",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "P0_CRITICAL",
               "operator": {
-                "type": "number",
-                "operation": "lt"
+                "type": "string",
+                "operation": "equals"
               }
             }
           ],
@@ -108,121 +239,266 @@
         },
         "options": {}
       },
-      "id": "if-issues-2a",
-      "name": "Score Below 80?",
+      "id": "if-critical",
+      "name": "Route Critical P0 Issues",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1180,
-        460
+        1480,
+        60
       ]
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "action-summary",
-              "name": "recommended_action",
-              "value": "Fix missing Merchant Center schema & SEO tags before running Shopping Ads.",
-              "type": "string"
-            }
-          ]
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0000000000",
+          "mode": "id"
         },
-        "includeOtherFields": true,
-        "options": {}
+        "text": "=:rotating_light: *P0 Shopify SEO/GMC Alert*\n*Product:* {{ $json.product_title }} ({{ $json.sku }})\n*Score:* {{ $json.seo_score }}/100\n*URL:* {{ $json.product_url }}\n*Issues:* {{ $json.issues_summary }}\n*Fixes:* {{ $json.actionable_fixes }}",
+        "otherOptions": {}
       },
-      "id": "set-alert-2a",
-      "name": "Flag Critical SEO Fixes",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "slack-p0",
+      "name": "Send P0 Compliance Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
       "position": [
-        1420,
-        380
+        1760,
+        0
       ]
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "pass-summary",
-              "name": "recommended_action",
-              "value": "Page passes baseline Merchant Center & SEO checks.",
-              "type": "string"
-            }
-          ]
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
         },
-        "includeOtherFields": true,
+        "sheetName": {
+          "__rl": true,
+          "value": "Audit_Log",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
         "options": {}
       },
-      "id": "set-pass-2a",
-      "name": "Mark Merchant Ready",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
+      "id": "sheets-log",
+      "name": "Append Audit Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
       "position": [
-        1420,
-        560
+        1480,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build Executive Audit Digest across all audited products\nconst items = $input.all().map(i => i.json);\nconst total = items.length;\nconst avgScore = total ? Math.round((items.reduce((acc, r) => acc + Number(r.seo_score || 0), 0) / total) * 10) / 10 : 0;\nconst p0Items = items.filter(r => r.severity === 'P0_CRITICAL');\nconst p1Items = items.filter(r => r.severity === 'P1_WARNING');\nconst p2Items = items.filter(r => r.severity === 'P2_PASS');\n\nconst topCritical = p0Items.slice(0, 5).map(r => `- *${r.product_title}* (Score: ${r.seo_score}/100) — ${r.issues_summary}`).join('\\n');\n\nreturn [{\n  json: {\n    audited_at: new Date().toISOString(),\n    shopify_domain: items[0]?.shopify_domain || '',\n    total_products_audited: total,\n    average_seo_score: avgScore,\n    p0_critical_count: p0Items.length,\n    p1_warning_count: p1Items.length,\n    p2_pass_count: p2Items.length,\n    slack_summary: [\n      `*Shopify SEO, JSON-LD & GMC Compliance Audit Complete*`,\n      `Store: ${items[0]?.shopify_domain || 'Configured Store'}`,\n      `Audited: ${total} products | Avg Score: *${avgScore}/100*`,\n      `Breakdown: :red_circle: P0 Critical: ${p0Items.length} | :large_yellow_circle: P1 Warning: ${p1Items.length} | :large_green_circle: P2 Pass: ${p2Items.length}`,\n      p0Items.length ? `\\n*Top P0 Issues:*\\n${topCritical}` : '\\nAll audited products passed P0 compliance checks.'\n    ].join('\\n')\n  }\n}];\n"
+      },
+      "id": "code-digest",
+      "name": "Build Executive Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0000000000",
+          "mode": "id"
+        },
+        "text": "={{ $json.slack_summary }}",
+        "otherOptions": {}
+      },
+      "id": "slack-digest",
+      "name": "Send Executive Digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2020,
+        280
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        1480,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0000000000",
+          "mode": "id"
+        },
+        "text": "=:warning: *Shopify SEO Auditor Workflow Failed*\n*Workflow:* {{ $json.workflow.name }}\n*Node:* {{ $json.execution.lastNodeExecuted }}\n*Error:* {{ $json.execution.error.message }}",
+        "otherOptions": {}
+      },
+      "id": "slack-error",
+      "name": "Notify Ops on Error",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        500
       ]
     }
   ],
   "connections": {
+    "Daily Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Audit Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Manual Trigger": {
       "main": [
         [
           {
-            "node": "Set Target Product URL",
+            "node": "Audit Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Set Target Product URL": {
+    "Audit Config": {
       "main": [
         [
           {
-            "node": "Fetch Product Page HTML",
+            "node": "Fetch Shopify Products JSON",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch Product Page HTML": {
+    "Fetch Shopify Products JSON": {
       "main": [
         [
           {
-            "node": "Audit SEO & Merchant Schema",
+            "node": "Split Products",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Audit SEO & Merchant Schema": {
+    "Split Products": {
       "main": [
         [
           {
-            "node": "Score Below 80?",
+            "node": "Fetch Live Product Page HTML",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Product Data & HTML",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Score Below 80?": {
+    "Fetch Live Product Page HTML": {
       "main": [
         [
           {
-            "node": "Flag Critical SEO Fixes",
+            "node": "Merge Product Data & HTML",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Product Data & HTML": {
+      "main": [
+        [
+          {
+            "node": "SEO, JSON-LD & GMC Compliance Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SEO, JSON-LD & GMC Compliance Engine": {
+      "main": [
+        [
+          {
+            "node": "Route Critical P0 Issues",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append Audit Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Critical P0 Issues": {
+      "main": [
+        [
+          {
+            "node": "Send P0 Compliance Alert",
             "type": "main",
             "index": 0
           }
         ],
+        []
+      ]
+    },
+    "Append Audit Log": {
+      "main": [
         [
           {
-            "node": "Mark Merchant Ready",
+            "node": "Build Executive Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Executive Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Executive Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Notify Ops on Error",
             "type": "main",
             "index": 0
           }
@@ -232,20 +508,12 @@
   },
   "active": false,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
   },
   "meta": {
-    "templateCredsSetupCompleted": true
+    "templateCredsSetupCompleted": false
   },
-  "tags": [
-    {
-      "name": "Shopify"
-    },
-    {
-      "name": "SEO"
-    },
-    {
-      "name": "Ecommerce"
-    }
-  ]
+  "pinData": {}
 }
