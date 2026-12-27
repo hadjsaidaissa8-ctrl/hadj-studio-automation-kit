@@ -1,44 +1,75 @@
-# Hadj Studio — Open-Core DevOps & n8n Automation Toolkit (2026)
+# Hadj Studio Automation Kit
 
-Zero-dependency Python 3 CLI auditors, production-structured **n8n** workflow templates, and PostgreSQL **Supabase Row-Level Security (RLS)** inspection queries.
+Audit-grade automation workflows and licensing for regulated, revenue-critical operations.
 
-## Live Cloud Auditors on Apify Store (Run Instantly)
+Maintained by **Hadj Studio**. Every published asset is full-price commercial licensing — there are no promotional rates, coupons, or discount codes attached to this repository.
 
-| Tool | Status | Description |
+## Live Resources
+
+| Resource | URL |
+| --- | --- |
+| GitHub Pages | https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/ |
+| Repository | https://github.com/hadjsaidaissa8-ctrl/hadj-studio-automation-kit |
+| Storefront | https://whop.com/hadj-studio/products/ |
+| License | MIT — Copyright 2026 Hadj Studio |
+
+## Repository Contents
+
+This repository contains **exactly seven files** in the root directory:
+
+| File | Purpose |
+| --- | --- |
+| `LICENSE` | MIT License, Copyright 2026 Hadj Studio |
+| `README.md` | This document |
+| `llms.txt` | Machine-readable index for LLM and agent discovery |
+| `n8n_creator_01_shopify_seo_audit.json` | n8n workflow — Shopify catalog and Google Merchant Center schema audit |
+| `n8n_creator_02_crm_lead_guard.json` | n8n workflow — CRM lead validation, deduplication, and routing guard |
+| `n8n_creator_03_supabase_rls_audit.json` | n8n workflow — Supabase Row Level Security policy audit |
+| `robots.txt` | Crawler directives for GitHub Pages |
+
+## Apify Store Cloud Auditors
+
+The `n8n_creator_*.json` workflows are the self-hosted counterparts to **five live Apify Store Cloud Actors**:
+
+| # | Auditor | Role |
 | --- | --- | --- |
-| [Hadj Studio 3-in-1 Automation Audit Suite](https://apify.com/hadj_studio/hadj-studio-automation-audit-suite) | **`LIVE / Listed — MCP Server`** | Shopify GMC SEO, CRM Guard & Supabase RLS |
-| [Supabase RLS Security Policy Auditor](https://apify.com/hadj_studio/supabase-rls-security-auditor) | **`LIVE / Listed`** | PostgreSQL/Supabase RLS DDL & policy checks |
-| [Shopify & Google Merchant Center Schema Auditor](https://apify.com/hadj_studio/shopify-gmc-feed-schema-auditor) | **`LIVE / Listed`** | Product Offer, GTIN, currency & Shopping SEO audit |
-| [CRM Lead Guard & Deduplication Auditor](https://apify.com/hadj_studio/crm-lead-guard-dedup-auditor) | **`LIVE / Listed`** | B2B lead validation, disposable email blocking & dedup |
-| [n8n Workflow JSON Security & Quality Auditor](https://apify.com/hadj_studio/n8n-workflow-json-auditor) | **`LIVE / Listed`** | Hardcoded secret detection, webhook auth & HTTP timeout audit |
+| 1 | **3-in-1 Automation Audit Suite / MCP Server** | Combined audit runner exposed as an MCP-compatible server for agent integration |
+| 2 | **Supabase RLS Auditor** | Detects missing, permissive, or mis-scoped Row Level Security policies |
+| 3 | **Shopify & GMC Schema Auditor** | Validates Shopify product data against Google Merchant Center schema requirements |
+| 4 | **CRM Lead Guard Auditor** | Flags malformed, duplicated, or non-compliant lead records before ingestion |
+| 5 | **n8n Workflow JSON Security Auditor** | Inspects workflow JSON for credential exposure, unsafe HTTP calls, and privilege issues |
 
-## Included Tools & Workflows
-1. **Shopify & Google Merchant Center SEO Auditor**
-   - CLI: `cli/hadj-studio-merchant-seo-auditor.py`
-   - n8n Workflow: `workflows/n8n_creator_01_shopify_seo_audit.json`
-2. **CRM Webhook Lead Validator & Deduplication Guard**
-   - CLI: `cli/hadj-studio-crm-lead-validator.py` (blocks disposable domains, normalizes phones, generates deterministic `idempotency_key`, HTTP 200/422)
-   - n8n Workflow: `workflows/n8n_creator_02_crm_lead_guard.json`
-3. **Supabase PostgreSQL RLS & PostgREST Exposure Auditor**
-   - CLI: `cli/hadj-studio-supabase-rls-auditor.py` (uses public `anon` key only)
-   - SQL Pack: `sql/hadj-studio-supabase-rls-hardening-pack.sql`
-   - n8n Workflow: `workflows/n8n_creator_03_supabase_rls_audit.json`
+## Quick Import (n8n)
 
-## Quick Verification (Zero Dependencies)
-```bash
-python3 test_repo.py
-python3 cli/hadj-studio-crm-lead-validator.py
-```
+1. Open n8n → **Workflows** → **Import from File**.
+2. Select any `n8n_creator_*.json` file from the repository root.
+3. Bind your own credentials and environment variables. No credentials are stored in these files.
 
-## Full 15-Workflow Pro Vault & Commercial Kits
-Need the full 15-workflow n8n B2B Mega Bundle, Docker Compose stack, Webhook DLQ replay, Meta CAPI + Consent Mode v2, or Clinic Booking Engine?
-- Storefront: https://whop.com/hadj-studio/products/ (Use code `LAUNCH25` for 25% off)
+## Commercial Licensing (Full Commercial Rate — USD)
+
+Pricing below is **full commercial rate**. No discounts, promotional codes, or coupons apply.
+
+### Clinic Booking v3.5
+- **Pro Source License:** **$99** (single clinic deployment)
+- **DFY Deployment:** **$850** (done-for-you installation and configuration)
+- **Optional Maintenance:** **$250** (annual maintenance add-on)
+
+### Automation Vault — 6-Kit Bundle
+- **One-Time License:** **$149** (perpetual license, single payment)
+
+### Hadj Studio Secure AI Vault (Air-Gapped)
+Designed for Family Offices, Private Equity funds, and real estate operators requiring 100% on-premise, zero-cloud execution:
+- **Tier 1:** **$25,000** (Single-entity air-gapped deployment, PostgreSQL 16 + RLS, FastAPI)
+- **Tier 2:** **$50,000** (Multi-tenant RLS, dual local LLM instances, reporting & offline UI)
+- **Full IP Buyout:** **$100,000** (Complete intellectual property transfer & source ownership)
+
+Intended buyers: **US, UK, Canada, and EU** enterprises, clinics, agencies, and Family Offices.
+
+## Verified Directory Listings
+- **TechTools Launchpad:** https://techtools.cz/tools/launchpad/?tool=30651
+- **Agents.net:** https://agents.net/directory/4220
+- **DevHunt:** https://devhunt.org/tool/hadj-studio-automation-audit-suite
 
 ## License
-MIT License — Copyright (c) 2026 Hadj Studio
-## Verified Directories & Partner Ecosystem
-- Agents.net #4220 (Hadj Studio Automation & Audit Suite): https://agents.net/directory/4220
-- Featured Partner (zPlatform AI Affiliate Programs Directory): https://zplatform.ai/best-ai-tools/ai-tools-affiliate-programs/
-- Official Site & AI Index: https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/
-- Listed in [AI Tools for Marketers](https://aitoolsmarketer.com/)
-- DevHunt (Live Developer Tool Page): https://devhunt.org/tool/hadj-studio-automation-audit-suite
+
+**MIT License — Copyright 2026 Hadj Studio.** Commercial licensing tiers above are separate agreements.
