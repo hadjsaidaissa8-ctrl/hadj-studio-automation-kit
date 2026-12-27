@@ -1,5 +1,6 @@
 # Hadj Studio Automation Kit
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit)
+Featured on <a href="https://aitoolsmarketer.com/" rel="nofollow">AI Tools for Marketers</a>
 
 Audit-grade automation workflows and licensing for regulated, revenue-critical operations.
 
