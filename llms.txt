@@ -1,17 +1,19 @@
 # Hadj Studio — Sovereign Self-Hosted AI Operating Systems & Enterprise Automation Kits
 
-> Production-grade, strictly self-hosted, zero-data-retention AI operating systems, PostgreSQL 16 Row-Level Security (RLS) architectures, n8n workflow security auditors, and Remote MCP tools for US, UK, Canada, and EU enterprise buyers, M&A law firms, Single Family Offices (SFOs), Private Equity (PE) firms, and Healthcare DSOs.
+> Production-grade, strictly self-hosted, zero-data-retention AI operating systems, PostgreSQL 16 Row-Level Security (RLS) architectures, SEC Rule 17a-4 / MiFID II / DORA WORM compliance engines, n8n workflow security auditors, and Remote MCP tools for US, UK, Canada, and EU enterprise buyers, hedge funds, M&A law firms, Single Family Offices (SFOs), Private Equity (PE) firms, and Healthcare DSOs.
 
 ## Institutional AI Operating Systems (Fixed Pricing — Zero Discounts)
 
 - [Redoubt M&A OS — Room License ($2,500/month)](https://whop.com/hadj-studio/redoubt-m-a-os-air-gapped-ethical-wall-ai-diligence-stack-room-license): Air-gapped M&A data room and AI diligence stack ("The Ethical Wall, as Software") with PostgreSQL 16 FORCE RLS ethical walls, SHA-256 hash-chained append-only audit log, local Ollama/vLLM zero-egress Docker Compose stack, Caddy mTLS/TLS 1.3, SOC2 Type II threat model, and interactive RLS simulator. Covers 25 seats and 5 ethical walls.
 - [Aegis Family Office & Private Equity AI OS ($2,500/month)](https://whop.com/hadj-studio/products/aegis-family-office-private-equity-ai-os-self-hosted-institutional-license/): Strictly self-hosted, zero-data-retention AI command interface for Single Family Offices, Multi-Family Offices, and PE firms. Consolidates portfolio monitoring, LP/GP reporting workflows, investment-memo diligence, capital-call tracking, and boardroom briefings inside private infrastructure.
 - [Nexus Multi-Clinic & Healthcare DSO AI OS ($2,500/month)](https://whop.com/hadj-studio/products/nexus-multi-clinic-healthcare-dso-ai-os-self-hosted-institutional-license/): Self-hosted AI operations platform for multi-location clinics, dental/medical groups, and PE-backed Healthcare DSOs. Centralizes atomic double-booking lock scheduling, revenue-cycle exception triage, referral intake routing, compliance audit trails, and executive KPI roll-ups.
+- [Sentinel Quant & Hedge Fund Compliance OS ($2,500/month)](https://whop.com/hadj-studio/products/sentinel-quant-hedge-fund-compliance-os-sec-17a-4-mifid-ii-dora/): Strictly self-hosted, zero-data-retention trade-surveillance and immutable recordkeeping engine aligned with SEC Rule 17a-4 (WORM PostgreSQL 16 triggers, SHA-256 hash-chained audit_chain), MiFID II (pre-trade wash-trade & concentration checks, MNPI desk walls), and DORA (air-gapped resilience, FORCE RLS, cryptographic /audit/verify endpoint).
+- [Clinic Booking Engine v3.5 — White-Label Agency License ($2,500 one-time)](https://whop.com/hadj-studio/products/clinic-booking-engine-v3-5-white-label-agency-license/): Production-ready self-hosted clinic appointment booking stack (n8n + FastAPI + PostgreSQL 16) with atomic double-booking lock (`UNIQUE provider_id, slot_ts`) for unlimited client deployments.
 
 ## Storefront & Automation Kits (Whop — Fixed Pricing)
 
 - [Hadj Studio Storefront (30+ Self-Hosted Engineering Kits, $14.99–$149)](https://whop.com/hadj-studio/products/): Zero-subscription kits including Meta CAPI + Consent Mode v2, Webhook DLQ Replay, Idempotent CRM Outbox & Dedup Bridge, Schema JSON-LD SEO Generator, and RobotsLLMs AEO Auditor.
-- Whop Affiliate Program: 50% recurring commission on institutional AI OS licenses.
+- Whop Affiliate Program: 50% commission on all 5 institutional products.
 
 ## Live AI Agent & MCP Server Directories
 
