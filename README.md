@@ -4,6 +4,13 @@ Featured on <a href="https://aitoolsmarketer.com/" rel="nofollow">AI Tools for M
 <a href="https://showmebest.ai" target="_blank"><img src="https://showmebest.ai/badge/feature-badge-white.webp" alt="Featured on ShowMeBestAI" width="220" height="60"></a>
 Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">ToolPilot.ai</a>
 
+## Instant Commercial Licensing & Partner Checkout (US / UK / CA / EU)
+- **All-Access 6-Kit Agency & DevOps Bundle (`AUTOMATION_VAULT`):** **$149** one-time perpetual license → [License Instantly on Whop](https://whop.com/hadj-studio/products/)
+- **WhatsApp + FastAPI Clinic Booking Engine (`CLINIC_BOOKING_V35`):** **$99** Pro Source License | **$850** Done-For-You Deployment → [Order on Whop](https://whop.com/hadj-studio/products/)
+- **Sovereign Institutional AI OS (`Redoubt M&A OS` · `Aegis Family Office OS` · `Nexus Healthcare DSO OS`):** **$2,500/month** institutional license (or **$25,000 / $50,000 / $100,000** full air-gapped IP buyout via Escrow.com & NDA) → [Access Institutional Storefront](https://whop.com/hadj-studio/products/)
+- **50% Recurring Affiliate Partners (Whop Affiliates):** Agencies, consultants & creators earn **50% recurring commission ($1,250/month per institutional OS client)** automatically via Whop → [Join Hadj Studio Affiliates](https://whop.com/hadj-studio/products/)
+
+
 Audit-grade automation workflows and licensing for regulated, revenue-critical operations.
 
 Maintained by **Hadj Studio**. Every published asset is full-price commercial licensing — there are no promotional rates, coupons, or discount codes attached to this repository.
