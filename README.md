@@ -1,6 +1,8 @@
 # Hadj Studio Automation Kit
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit)
 Featured on <a href="https://aitoolsmarketer.com/" rel="nofollow">AI Tools for Marketers</a>
+<a href="https://showmebest.ai" target="_blank"><img src="https://showmebest.ai/badge/feature-badge-white.webp" alt="Featured on ShowMeBestAI" width="220" height="60"></a>
+Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">ToolPilot.ai</a>
 
 Audit-grade automation workflows and licensing for regulated, revenue-critical operations.
 
