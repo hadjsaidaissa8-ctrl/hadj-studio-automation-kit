@@ -4,6 +4,13 @@ Featured on <a href="https://aitoolsmarketer.com/" rel="nofollow">AI Tools for M
 <a href="https://showmebest.ai" target="_blank"><img src="https://showmebest.ai/badge/feature-badge-white.webp" alt="Featured on ShowMeBestAI" width="220" height="60"></a>
 Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">ToolPilot.ai</a>
 
+## Institutional Systems on Whop (Fixed Full Price — No Discounts)
+- **Sentinel Quant & Hedge Fund Compliance OS ($2,500/mo):** https://whop.com/hadj-studio/products/sentinel-quant-hedge-fund-compliance-os-sec-17a-4-mifid-ii-dora/
+- **Redoubt M&A OS ($2,500/mo):** https://whop.com/hadj-studio/redoubt-m-a-os-air-gapped-ethical-wall-ai-diligence-stack-room-license
+- **Aegis Family Office & PE AI OS ($2,500/mo):** https://whop.com/hadj-studio/products/aegis-family-office-private-equity-ai-os-self-hosted-institutional-license/
+- **Nexus Multi-Clinic & Healthcare DSO AI OS ($2,500/mo):** https://whop.com/hadj-studio/products/nexus-multi-clinic-healthcare-dso-ai-os-self-hosted-institutional-license/
+- **Clinic Booking Engine v3.5 — White-Label Agency License ($2,500 one-time):** https://whop.com/hadj-studio/products/clinic-booking-engine-v3-5-white-label-agency-license/
+
 ## Instant Commercial Licensing & Partner Checkout (US / UK / CA / EU)
 - **All-Access 6-Kit Agency & DevOps Bundle (`AUTOMATION_VAULT`):** **$149** one-time perpetual license → [License Instantly on Whop](https://whop.com/hadj-studio/products/)
 - **WhatsApp + FastAPI Clinic Booking Engine (`CLINIC_BOOKING_V35`):** **$99** Pro Source License | **$850** Done-For-You Deployment → [Order on Whop](https://whop.com/hadj-studio/products/)
