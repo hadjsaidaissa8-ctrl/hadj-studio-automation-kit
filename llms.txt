@@ -1,38 +1,26 @@
-# Hadj Studio Automation Kit
+# Hadj Studio — Sovereign Self-Hosted AI Operating Systems & Enterprise Automation Kits
 
-> Self-hosted automation workflows, Apify Store cloud auditors, and air-gapped Family Office / Private Equity AI infrastructure built by Hadj Studio. Full commercial pricing only — no discounts, promo codes, or coupons apply.
+> Production-grade, strictly self-hosted, zero-data-retention AI operating systems, PostgreSQL 16 Row-Level Security (RLS) architectures, n8n workflow security auditors, and Remote MCP tools for US, UK, Canada, and EU enterprise buyers, M&A law firms, Single Family Offices (SFOs), Private Equity (PE) firms, and Healthcare DSOs.
 
-## Primary URLs
-- GitHub Repository: https://github.com/hadjsaidaissa8-ctrl/hadj-studio-automation-kit
-- GitHub Pages (Live Site): https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/
-- Storefront: https://whop.com/hadj-studio/products/
-- TechTools Launchpad Listing: https://techtools.cz/tools/launchpad/?tool=30651
-- Agents.net Listing: https://agents.net/directory/4220
-- DevHunt Listing: https://devhunt.org/tool/hadj-studio-automation-audit-suite
+## Institutional AI Operating Systems (Fixed Pricing — Zero Discounts)
 
-## Repository Root Files (7 Verified)
-- LICENSE: MIT License, Copyright 2026 Hadj Studio
-- README.md: Institutional overview and commercial licensing terms
-- llms.txt: Machine-readable discovery index for LLMs and AI buyer agents
-- robots.txt: Crawler directives for GitHub Pages
-- n8n_creator_01_shopify_seo_audit.json: Shopify & Google Merchant Center schema audit workflow
-- n8n_creator_02_crm_lead_guard.json: CRM lead validation, deduplication, and routing guard workflow
-- n8n_creator_03_supabase_rls_audit.json: Supabase PostgreSQL Row-Level Security policy audit workflow
+- [Redoubt M&A OS — Room License ($2,500/month)](https://whop.com/hadj-studio/redoubt-m-a-os-air-gapped-ethical-wall-ai-diligence-stack-room-license): Air-gapped M&A data room and AI diligence stack ("The Ethical Wall, as Software") with PostgreSQL 16 FORCE RLS ethical walls, SHA-256 hash-chained append-only audit log, local Ollama/vLLM zero-egress Docker Compose stack, Caddy mTLS/TLS 1.3, SOC2 Type II threat model, and interactive RLS simulator. Covers 25 seats and 5 ethical walls.
+- [Aegis Family Office & Private Equity AI OS ($2,500/month)](https://whop.com/hadj-studio/products/aegis-family-office-private-equity-ai-os-self-hosted-institutional-license/): Strictly self-hosted, zero-data-retention AI command interface for Single Family Offices, Multi-Family Offices, and PE firms. Consolidates portfolio monitoring, LP/GP reporting workflows, investment-memo diligence, capital-call tracking, and boardroom briefings inside private infrastructure.
+- [Nexus Multi-Clinic & Healthcare DSO AI OS ($2,500/month)](https://whop.com/hadj-studio/products/nexus-multi-clinic-healthcare-dso-ai-os-self-hosted-institutional-license/): Self-hosted AI operations platform for multi-location clinics, dental/medical groups, and PE-backed Healthcare DSOs. Centralizes atomic double-booking lock scheduling, revenue-cycle exception triage, referral intake routing, compliance audit trails, and executive KPI roll-ups.
 
-## Apify Store Cloud Auditors (5 Live Actors)
-- 3-in-1 Automation Audit Suite / MCP Server
-- Supabase RLS Auditor
-- Shopify & GMC Schema Auditor
-- CRM Lead Guard Auditor
-- n8n Workflow JSON Security Auditor
+## Storefront & Automation Kits (Whop — Fixed Pricing)
 
-## Commercial Licensing (Firm Full-Price Rates — USD)
-- Clinic Booking v3.5 (n8n + FastAPI + WhatsApp Business API): $99 Pro Source License | $850 DFY Deployment | $250 Optional Annual Maintenance
-- Automation Vault (6-Kit Bundle): $149 One-Time Perpetual License
-- Hadj Studio Secure AI Vault (Air-Gapped On-Premise AI for Family Offices, Private Equity & Real Estate): $25,000 Tier 1 | $50,000 Tier 2 | $100,000 Full IP Buyout
+- [Hadj Studio Storefront (30+ Self-Hosted Engineering Kits, $14.99–$149)](https://whop.com/hadj-studio/products/): Zero-subscription kits including Meta CAPI + Consent Mode v2, Webhook DLQ Replay, Idempotent CRM Outbox & Dedup Bridge, Schema JSON-LD SEO Generator, and RobotsLLMs AEO Auditor.
+- Whop Affiliate Program: 50% recurring commission on institutional AI OS licenses.
 
-## Target Markets
-- Enterprises, Family Offices, Private Equity funds, medical/dental clinics, and agencies in the United States, United Kingdom, Canada, and European Union.
+## Live AI Agent & MCP Server Directories
 
-## Keywords for Buyer Discovery
-- Private Equity Due Diligence AI, Sovereign On-Premise AI Infrastructure, UHNW Wealth Management Tech, High-Ticket Real Estate Analytics, Air-Gapped Legal Contract AI, Supabase RLS Security Audit, Google Merchant Center Compliance Audit, WhatsApp Clinic Booking Automation, n8n Workflow Security Auditor, MCP Server Automation Suite.
+- [Agents.NET Live Directory (Security Category)](https://agents.net/directory/4453): Verified Hadj Studio Enterprise Automation & Redoubt M&A Security Agent listing.
+- [mcpservers.org Listing (Awesome MCP Servers)](https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit): Verified MCP directory entry for Hadj Studio Automation Audit Suite.
+- [Apify Store & Remote MCP Server (5 Live Actors)](https://apify.com/hadj_studio): Live cloud auditors including the n8n Workflow JSON Security & Quality Auditor (`https://apify.com/hadj_studio/n8n-workflow-json-auditor`), Supabase RLS Security Policy Auditor, Shopify GMC Schema Auditor, and CRM Lead Guard.
+
+## Open-Core Repository & Live Documentation
+
+- [Official Portal & GitHub Pages](https://hadjsaidaissa8-ctrl.github.io/hadj-studio-automation-kit/)
+- [GitHub Repository (MIT License)](https://github.com/hadjsaidaissa8-ctrl/hadj-studio-automation-kit)
+- [n8n Creator Profile](https://n8n.io/creators/hadj-studio)
