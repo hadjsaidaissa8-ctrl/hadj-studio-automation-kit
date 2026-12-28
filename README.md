@@ -21,7 +21,10 @@ Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">To
 - **Apify Store (Remote MCP Actors):** https://apify.com/hadj_studio
 - **SelectStack:** https://selectstack.ai/products/hadj-studio-automation-vault-4947cbfe877844469533ebcfc96fb2f6
 - **GoStudio Deals:** https://deals.gostudio.ai/deals/hadj-studio-ai-n8n-fastapi-automation-kits
-
+<a href="https://thesaasdir.com/product/hadj-studio-automation-audit-kit?ref=badge" rel="dofollow">
+  <img src="https://thesaasdir.com/badge/hadj-studio-automation-audit-kit.svg" alt="Featured on TheSaaSDir" width="182" height="46">
+</a>
+  
 ## Instant Commercial Licensing & Partner Checkout (US / UK / CA / EU)
 - **All-Access 6-Kit Agency & DevOps Bundle (`AUTOMATION_VAULT`):** **$149** one-time perpetual license → [License Instantly on Whop](https://whop.com/hadj-studio/products/)
 - **WhatsApp + FastAPI Clinic Booking Engine (`CLINIC_BOOKING_V35`):** **$99** Pro Source License | **$850** Done-For-You Deployment → [Order on Whop](https://whop.com/hadj-studio/products/)
