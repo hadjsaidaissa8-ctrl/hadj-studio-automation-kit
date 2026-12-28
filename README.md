@@ -27,6 +27,9 @@ Maintained by **Hadj Studio**. Every published asset is full-price commercial li
 | GoStudio Deals (Approved & Live) | https://deals.gostudio.ai/deals/hadj-studio-ai-n8n-fastapi-automation-kits |
 | Apify Store & MCP Server (Live) | https://apify.com/hadj_studio/n8n-workflow-json-auditor |
 | TechTools Launchpad (Live) | https://techtools.cz/tools/launchpad/?tool=30651 |
+| Agents.net — Sentinel Quant & Hedge Fund Compliance OS (Live & Verified) | https://agents.net/directory/4459 |
+| SelectStack — Hadj Studio Automation Vault (Approved & Live) | https://selectstack.ai/products/hadj-studio-automation-vault-4947cbfe877844469533ebcfc96fb2f6 |
+| GitHub Release v2.0.0 (Latest) | https://github.com/hadjsaidaissa8-ctrl/hadj-studio-automation-kit/releases/tag/v2.0.0 |
 
 ## Repository Contents
 
