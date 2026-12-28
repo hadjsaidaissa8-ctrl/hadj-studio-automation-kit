@@ -11,6 +11,17 @@ Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">To
 - **Nexus Multi-Clinic & Healthcare DSO AI OS ($2,500/mo):** https://whop.com/hadj-studio/products/nexus-multi-clinic-healthcare-dso-ai-os-self-hosted-institutional-license/
 - **Clinic Booking Engine v3.5 — White-Label Agency License ($2,500 one-time):** https://whop.com/hadj-studio/products/clinic-booking-engine-v3-5-white-label-agency-license/
 
+## Verified Live Listings & Security Directories
+- **Merged in Awesome Financial Crime (Vendor / Commercial Platforms):** https://github.com/SKR-35/Awesome-Financial-Crime/pull/50
+- **Agents.net (Verified & Active — Sentinel Quant OS):** https://agents.net/directory/4459
+- **Agents.net (Redoubt M&A OS):** https://agents.net/directory/4466
+- **Agents.net (Aegis Family Office & PE AI OS):** https://agents.net/directory/4468
+- **Agents.net (Nexus Healthcare DSO AI OS):** https://agents.net/directory/4469
+- **mcpservers.org:** https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit
+- **Apify Store (Remote MCP Actors):** https://apify.com/hadj_studio
+- **SelectStack:** https://selectstack.ai/products/hadj-studio-automation-vault-4947cbfe877844469533ebcfc96fb2f6
+- **GoStudio Deals:** https://deals.gostudio.ai/deals/hadj-studio-ai-n8n-fastapi-automation-kits
+
 ## Instant Commercial Licensing & Partner Checkout (US / UK / CA / EU)
 - **All-Access 6-Kit Agency & DevOps Bundle (`AUTOMATION_VAULT`):** **$149** one-time perpetual license → [License Instantly on Whop](https://whop.com/hadj-studio/products/)
 - **WhatsApp + FastAPI Clinic Booking Engine (`CLINIC_BOOKING_V35`):** **$99** Pro Source License | **$850** Done-For-You Deployment → [Order on Whop](https://whop.com/hadj-studio/products/)
