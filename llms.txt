@@ -25,6 +25,8 @@
 - [SelectStack — Hadj Studio Automation Vault](https://selectstack.ai/products/hadj-studio-automation-vault-4947cbfe877844469533ebcfc96fb2f6): Approved & live SelectStack directory listing (fixed commercial pricing — no discounts).
 - [GoStudio Deals — Hadj Studio AI, n8n & FastAPI Automation Kits](https://deals.gostudio.ai/deals/hadj-studio-ai-n8n-fastapi-automation-kits): Approved & live GoStudio Deals listing (fixed commercial pricing — no discounts).
 - Agents.net (PolicyShield Core v1.0 — Enterprise LLM Firewall): https://agents.net/directory/4533
+- Agents.net (DueDiligenceBot v1.3 — Sovereign M&A Contract Risk Engine): https://agents.net/directory/4538
+- Agents.net (TreasuryGuard v1.1 — Family Office & PE Covenant Monitor): https://agents.net/directory/4537
 - Awesome Financial Crime (MERGED — Sentinel Quant OS): https://github.com/SKR-35/Awesome-Financial-Crime/pull/50
 
 ## Open-Core Repository & Live Documentation
