@@ -17,6 +17,7 @@ Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">To
 - **Agents.net (Redoubt M&A OS):** https://agents.net/directory/4466
 - **Agents.net (Aegis Family Office & PE AI OS):** https://agents.net/directory/4468
 - **Agents.net (Nexus Healthcare DSO AI OS):** https://agents.net/directory/4469
+- Agents.net (PolicyShield Core v1.0 — Enterprise LLM Firewall): https://agents.net/directory/4533
 - **mcpservers.org:** https://mcpservers.org/servers/hadjsaidaissa8-ctrl/hadj-studio-automation-kit
 - **Apify Store (Remote MCP Actors):** https://apify.com/hadj_studio
 - **SelectStack:** https://selectstack.ai/products/hadj-studio-automation-vault-4947cbfe877844469533ebcfc96fb2f6
