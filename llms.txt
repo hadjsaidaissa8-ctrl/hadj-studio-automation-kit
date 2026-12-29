@@ -28,6 +28,7 @@
 - Agents.net (DueDiligenceBot v1.3 — Sovereign M&A Contract Risk Engine): https://agents.net/directory/4538
 - Agents.net (TreasuryGuard v1.1 — Family Office & PE Covenant Monitor): https://agents.net/directory/4537
 - Awesome Financial Crime (MERGED — Sentinel Quant OS): https://github.com/SKR-35/Awesome-Financial-Crime/pull/50
+- TensorBlock/awesome-mcp-servers#12809 (MERGED): https://github.com/TensorBlock/awesome-mcp-servers/pull/12809
 
 ## Open-Core Repository & Live Documentation
 
