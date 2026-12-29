@@ -13,6 +13,7 @@ Featured on <a href="https://www.toolpilot.ai" target="_blank" rel="noopener">To
 
 ## Verified Live Listings & Security Directories
 - **Merged in Awesome Financial Crime (Vendor / Commercial Platforms):** https://github.com/SKR-35/Awesome-Financial-Crime/pull/50
+- TensorBlock Awesome MCP Servers (MERGED PR #12809): https://github.com/TensorBlock/awesome-mcp-servers/pull/12809
 - **Agents.net (Verified & Active — Sentinel Quant OS):** https://agents.net/directory/4459
 - **Agents.net (Redoubt M&A OS):** https://agents.net/directory/4466
 - **Agents.net (Aegis Family Office & PE AI OS):** https://agents.net/directory/4468
